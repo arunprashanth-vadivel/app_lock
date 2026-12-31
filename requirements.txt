@@ -1,0 +1,12 @@
+# Pillow is capped below 12 because it is a very widely shared library --
+# gradio and streamlit, among others, require pillow<12. AppLock only uses
+# long-stable Pillow APIs, so the cap costs it nothing.
+psutil>=5.9
+pystray>=0.19
+Pillow>=10.0,<12
+
+# Webcam capture for intruder alerts. pygrabber rather than OpenCV on purpose:
+# opencv requires numpy>=2, and forcing that upgrade breaks unrelated projects
+# that pin numpy 1.x. pygrabber needs only comtypes and uses whatever numpy is
+# already installed.
+pygrabber>=0.2
