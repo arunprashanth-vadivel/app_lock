@@ -1,0 +1,9 @@
+# Secrets - never commit
+recovery_key
+recovery_key.*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
